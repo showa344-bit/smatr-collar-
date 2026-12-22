@@ -19,6 +19,10 @@ const refreshBtn = document.getElementById("refreshBtn");
 let refreshTimer = null;
 
 async function apiFetch(url, options = {}) {
+  if (window.STATIC_DEMO === true) {
+    return window.staticDemoApiFetch(url, options);
+  }
+
   try {
     const requestOptions = {
       cache: "no-store",
