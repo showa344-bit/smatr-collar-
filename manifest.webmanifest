@@ -1,0 +1,10 @@
+{
+  "name": "Kalung Sapi Pintar",
+  "short_name": "Sapi Pintar",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#edf9f0",
+  "theme_color": "#0d3426",
+  "description": "Dashboard monitoring suhu dan kesehatan sapi berbasis IoT",
+  "orientation": "portrait"
+}

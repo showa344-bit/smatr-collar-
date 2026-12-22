@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d3426" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>Kalung Sapi Pintar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="loginOverlay" class="login-overlay">
+      <div class="login-box">
+        <div class="login-header">
+          <div class="logo">🐄</div>
+          <h1>Verifikasi Pemilik Kandang</h1>
+        </div>
+
+        <form id="loginForm" class="login-form">
+          <label>
+            <span>Username</span>
+            <input type="text" id="username" value="pemilikkandang" placeholder="Masukkan username" />
+          </label>
+
+          <label>
+            <span>Password</span>
+            <input type="password" id="password" value="KandangA01" placeholder="Masukkan password" />
+          </label>
+
+          <button type="submit" class="primary-btn">Masuk ke Sistem</button>
+          <p class="login-hint">
+            Demo login:<br />
+            Username: <strong>pemilikkandang</strong><br />
+            Password: <strong>KandangA01</strong>
+          </p>
+          <p class="login-hint small">
+            Pastikan halaman dibuka melalui <strong>http://localhost:5050/</strong>
+          </p>
+          <p id="loginMessage" class="login-message"></p>
+        </form>
+      </div>
+    </div>
+
+    <div id="app" class="app hidden">
+      <aside class="sidebar">
+        <div class="brand-box">
+          <div class="logo">🐄</div>
+          <div>
+            <h2>Kalung Sapi</h2>
+            <small>Pintar</small>
+          </div>
+        </div>
+
+        <nav class="menu" aria-label="Menu utama">
+          <button class="menu-item active" data-page="dashboard">
+            <span>📊</span>
+            Dasbor
+          </button>
+          <button class="menu-item" data-page="management">
+            <span>🧾</span>
+            Manajemen Sapi
+          </button>
+          <button class="menu-item" data-page="history">
+            <span>🕘</span>
+            Riwayat Data
+          </button>
+          <button class="menu-item" data-page="settings">
+            <span>⚙️</span>
+            Pengaturan
+          </button>
+        </nav>
+
+        <div class="sidebar-status">
+          <p>Server IoT</p>
+          <strong id="iotStatus">Online</strong>
+        </div>
+      </aside>
+
+      <nav class="mobile-nav" aria-label="Navigasi mobile">
+        <button class="menu-item active" data-page="dashboard">
+          <span>📊</span>
+          <small>Dasbor</small>
+        </button>
+        <button class="menu-item" data-page="management">
+          <span>🧾</span>
+          <small>Sapi</small>
+        </button>
+        <button class="menu-item" data-page="history">
+          <span>🕘</span>
+          <small>Riwayat</small>
+        </button>
+        <button class="menu-item" data-page="settings">
+          <span>⚙️</span>
+          <small>Setel</small>
+        </button>
+      </nav>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="topbar-label">Halo, Pemilik Kandang</p>
+            <h3>Monitoring Sapi Pintar</h3>
+          </div>
+          <div class="topbar-actions">
+            <button id="refreshBtn" class="secondary-btn small-btn">Refresh Data</button>
+            <button id="logoutBtn" class="logout-btn">Keluar</button>
+          </div>
+        </header>
+
+        <section id="dashboardPage" class="page active-page">
+          <div class="stats-grid">
+            <article class="stat-card success">
+              <div class="stat-icon">🐮</div>
+              <div>
+                <span>Total Sapi</span>
+                <strong id="totalCows">0</strong>
+              </div>
+            </article>
+
+            <article class="stat-card info">
+              <div class="stat-icon">🌡️</div>
+              <div>
+                <span>Suhu Normal</span>
+                <strong id="normalTempCount">0</strong>
+              </div>
+            </article>
+
+            <article class="stat-card warning">
+              <div class="stat-icon">📡</div>
+              <div>
+                <span>Kalung Online</span>
+                <strong id="onlineCollars">0</strong>
+              </div>
+            </article>
+
+            <article class="stat-card danger">
+              <div class="stat-icon">🚨</div>
+              <div>
+                <span>Peringatan</span>
+                <strong id="alertCount">0</strong>
+              </div>
+            </article>
+          </div>
+
+          <div class="panel-grid">
+            <div class="panel panel-large">
+              <div class="panel-header">
+                <h4>Analisis Sapi</h4>
+                <span>7 hari terakhir</span>
+              </div>
+
+              <div class="chart">
+                <div class="bar-group"><span style="height: 35%"></span><label>Sen</label></div>
+                <div class="bar-group"><span style="height: 52%"></span><label>Sel</label></div>
+                <div class="bar-group"><span style="height: 48%"></span><label>Rab</label></div>
+                <div class="bar-group"><span style="height: 78%"></span><label>Kam</label></div>
+                <div class="bar-group"><span style="height: 63%"></span><label>Jum</label></div>
+                <div class="bar-group"><span style="height: 88%"></span><label>Sab</label></div>
+                <div class="bar-group"><span style="height: 96%"></span><label>Min</label></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h4>Status Kalung</h4>
+                <span>Realtime</span>
+              </div>
+              <ul id="collarStatusList" class="status-list"></ul>
+            </div>
+          </div>
+
+          <div class="panel-grid lower-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h4>Perhatian</h4>
+                <span>Terbaru</span>
+              </div>
+              <ul id="warningList" class="warning-list"></ul>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h4>Ringkasan Kesehatan</h4>
+                <span>Hari ini</span>
+              </div>
+              <div class="summary-box">
+                <div>
+                  <p>Rata-rata suhu</p>
+                  <strong id="avgTemp">0°C</strong>
+                </div>
+                <div>
+                  <p>Rata-rata detak</p>
+                  <strong id="avgPulse">0 bpm</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="managementPage" class="page">
+          <div class="section-title-row">
+            <div>
+              <p class="topbar-label">Manajemen</p>
+              <h3>Daftar Sapi</h3>
+            </div>
+            <button id="openAddCow" class="primary-btn small-btn">+ Tambah Sapi</button>
+          </div>
+
+          <div class="form-card hidden" id="cowFormCard">
+            <h4>Tambah Sapi Baru</h4>
+            <form id="cowForm" class="cow-form">
+              <div class="input-row">
+                <label>
+                  <span>Nama Sapi</span>
+                  <input type="text" id="cowName" placeholder="Contoh: Sapi B-12" required />
+                </label>
+                <label>
+                  <span>ID Sapi</span>
+                  <input type="text" id="cowId" placeholder="Contoh: SP-104" required />
+                </label>
+              </div>
+              <div class="input-row">
+                <label>
+                  <span>Lokasi</span>
+                  <input type="text" id="cowLocation" placeholder="Contoh: Kandang Barat" required />
+                </label>
+                <label>
+                  <span>Jenis</span>
+                  <input type="text" id="cowType" placeholder="Contoh: Sapi Perah" required />
+                </label>
+              </div>
+              <button type="submit" class="primary-btn small-btn">Simpan Data</button>
+            </form>
+          </div>
+
+          <div id="cowTableWrap" class="table-wrap"></div>
+        </section>
+
+        <section id="historyPage" class="page">
+          <div class="section-title-row">
+            <div>
+              <p class="topbar-label">Riwayat</p>
+              <h3>Log Data Sensor</h3>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h4>Aktivitas Terbaru</h4>
+              <span>20 data terakhir</span>
+            </div>
+            <div id="historyTableWrap" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <section id="settingsPage" class="page">
+          <div class="section-title-row">
+            <div>
+              <p class="topbar-label">Pengaturan</p>
+              <h3>Kontrol Sistem IoT</h3>
+            </div>
+          </div>
+
+          <div class="settings-card-grid">
+            <div class="settings-card">
+              <h4>Mode Sensor</h4>
+              <label class="switch-row">
+                <span>Aktifkan sensor suhu</span>
+                <input id="sensorTemp" type="checkbox" checked />
+              </label>
+              <label class="switch-row">
+                <span>Aktifkan sensor detak jantung</span>
+                <input id="sensorPulse" type="checkbox" checked />
+              </label>
+              <label class="switch-row">
+                <span>Aktifkan GPS tracking</span>
+                <input id="gpsTracking" type="checkbox" checked />
+              </label>
+            </div>
+
+            <div class="settings-card">
+              <h4>Notifikasi</h4>
+              <label class="switch-row">
+                <span>SMS peringatan</span>
+                <input id="smsAlert" type="checkbox" checked />
+              </label>
+              <label class="switch-row">
+                <span>Notifikasi WhatsApp</span>
+                <input id="whatsappAlert" type="checkbox" checked />
+              </label>
+              <label class="switch-row">
+                <span>Alarm kandang</span>
+                <input id="autoSync" type="checkbox" checked />
+              </label>
+            </div>
+
+            <div class="settings-card">
+              <h4>Perangkat IoT</h4>
+              <div class="mini-inputs">
+                <label>
+                  <span>ID perangkat</span>
+                  <input id="deviceId" type="text" value="ESP32-KANDANG-01" />
+                </label>
+                <label>
+                  <span>Nama perangkat</span>
+                  <input id="deviceName" type="text" value="ESP32 Kandang Utama" />
+                </label>
+                <label>
+                  <span>API key</span>
+                  <input id="deviceApiKey" type="text" value="iot-kandang-2026" />
+                </label>
+              </div>
+              <button id="saveDeviceBtn" class="secondary-btn small-btn">Simpan Koneksi IoT</button>
+            </div>
+
+            <div class="settings-card">
+              <h4>Kalibrasi Hardware</h4>
+              <div class="mini-inputs">
+                <label>
+                  <span>Batas suhu rendah</span>
+                  <input id="tempLowLimit" type="number" value="36.5" step="0.1" />
+                </label>
+                <label>
+                  <span>Batas suhu tinggi</span>
+                  <input id="tempHighLimit" type="number" value="39.5" step="0.1" />
+                </label>
+              </div>
+              <button id="saveSettingsBtn" class="secondary-btn small-btn">Simpan Pengaturan</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
