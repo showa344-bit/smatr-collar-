@@ -42,7 +42,8 @@ async function apiFetch(url, options = {}) {
     }
 
     if (!response.ok) {
-      const fallbackMessage = data.message || "Permintaan gagal. Cek URL dan server aplikasi.";
+      const fallbackMessage =
+        data.message || `Server aplikasi gagal memproses permintaan (HTTP ${response.status}).`;
       throw new Error(fallbackMessage);
     }
 
