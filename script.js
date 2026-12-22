@@ -49,14 +49,14 @@ async function apiFetch(url, options = {}) {
     return data;
   } catch (error) {
     if (window.location.protocol === "file:") {
-      throw new Error("Halaman harus dibuka melalui http://localhost:5050/ agar login bisa mengakses API.");
+      throw new Error("Halaman harus dibuka melalui alamat situs web (http atau https) agar login bisa mengakses API.");
     }
 
     if (error instanceof Error) {
       throw error;
     }
 
-    throw new Error("Permintaan gagal. Pastikan server berjalan di localhost:5050.");
+    throw new Error("Permintaan gagal. Pastikan server aplikasi sedang berjalan.");
   }
 }
 
@@ -397,7 +397,7 @@ loginForm.addEventListener("submit", async (event) => {
   const password = document.getElementById("password").value.trim();
 
   if (window.location.protocol === "file:") {
-    loginMessage.textContent = "Buka sistem melalui http://localhost:5050/ agar login bisa berfungsi.";
+    loginMessage.textContent = "Buka sistem melalui alamat situs web (http atau https) agar login bisa berfungsi.";
     return;
   }
 

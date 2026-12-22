@@ -7,7 +7,7 @@ from flask import Flask, jsonify, request, send_from_directory
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "database.db")
 SCHEMA_PATH = os.path.join(BASE_DIR, "database.sql")
-INDEX_PATH = os.path.join(BASE_DIR, "kalung sapi pintar.html")
+INDEX_PATH = os.path.join(BASE_DIR, "index.html")
 
 app = Flask(__name__)
 
@@ -131,7 +131,7 @@ def serialize_cow(row: sqlite3.Row) -> dict[str, Any]:
 @app.route("/kalung sapi pintar.html")
 @app.route("/index.html")
 def serve_index():
-    return send_from_directory(BASE_DIR, "kalung sapi pintar.html")
+    return send_from_directory(BASE_DIR, "index.html")
 
 
 @app.route("/style.css")
@@ -502,4 +502,4 @@ def receive_iot_data():
 if __name__ == "__main__":
     init_db()
     port = int(os.environ.get("PORT", "5050"))
-    app.run(host="0.0.0.0", port=port, debug=True)
+    app.run(host="0.0.0.0", port=port, debug=False)
